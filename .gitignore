@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+
+# Data snapshots are NEVER committed. They live in GitHub Release assets,
+# with sha256 hashes recorded in the README. Keeping them out of git keeps
+# the repo light and the history clean.
+data/*.parquet
+data/*.json.gz
+data/*.csv
+data/*.gz
+data/raw/
+bench/*.svg.tmp
+
+# But DO keep the tiny hand-labeled hard-set (checked in on purpose):
+!data/hardset.jsonl
+
+# Local env / editor
+.env
+.DS_Store
+.idea/
+.vscode/
+
+# Benchmark scratch
+*.speedscope
+profile_*.txt
