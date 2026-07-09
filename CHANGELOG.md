@@ -11,4 +11,10 @@ All notable changes to this project are documented here. Format follows
   (lint + typecheck + test), Makefile, MIT license.
 - ADR-0001: pivot from the EIS (Russian public procurement) dataset to a WDC
   product-matching benchmark, after the stage-1 kill-switch fired on two counts.
-- Stage-1 ground-truth probe notes.
+  Pinned to WDC Block (`wdcproducts80cc20rnd050un`), the official blocking task.
+- ADR-0002: data acquisition + license policy. WDC data has no redistribution
+  license, so we ship a downloader + hash manifest + our own labels, not a corpus
+  snapshot.
+- Stage-1 ground-truth probe notes: GO verdict on WDC Block, with the confirmed
+  moving-recall property, the ready-made N=200k index, and the mandatory
+  junk-cluster filter (`cluster_id 2432`).

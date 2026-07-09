@@ -36,7 +36,11 @@
 
 ## Решение
 
-Сменить датасет на WDC product-matching benchmark (webdatacommons.org). Причины:
+Сменить датасет на WDC product-matching benchmark (webdatacommons.org). Конкретный набор
+уточнён под-проверкой (см. ниже и docs/00): это WDC Block, конфиг
+`wdcproducts80cc20rnd050un`, а НЕ pairwise-наборы LSPC v2, вокруг которых крутилась первая
+разведка. WDC Block это официальная retrieval/blocking задача: `tableB` = индекс (200k на
+тире medium, 2M на large), `tableA` = запросы, тест зафиксирован на 4500 парах. Причины:
 
 - Центральный тезис проекта (бесплатные против платных ускорений, цена приближения в
   recall, строгая методика измерений, профилирование) от датасета НЕ зависит. Ему нужны
