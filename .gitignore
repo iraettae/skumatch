@@ -8,18 +8,12 @@ __pycache__/
 .pytest_cache/
 .hypothesis/
 
-# Data snapshots are NEVER committed. They live in GitHub Release assets,
-# with sha256 hashes recorded in the README. Keeping them out of git keeps
-# the repo light and the history clean.
-data/*.parquet
-data/*.json.gz
-data/*.csv
-data/*.gz
-data/raw/
-bench/*.svg.tmp
-
-# But DO keep the tiny hand-labeled hard-set (checked in on purpose):
+# Data is NEVER committed. WDC grants no redistribution licence, so we ship a
+# downloader + hash manifest instead (see src/skumatch/data.py). Ignore everything
+# under data/ except the tiny, license-clean, hand-labeled hard-set.
+data/*
 !data/hardset.jsonl
+bench/*.svg.tmp
 
 # Local env / editor
 .env

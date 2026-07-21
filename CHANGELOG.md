@@ -18,3 +18,10 @@ All notable changes to this project are documented here. Format follows
 - Stage-1 ground-truth probe notes: GO verdict on WDC Block, with the confirmed
   moving-recall property, the ready-made N=200k index, and the mandatory
   junk-cluster filter (`cluster_id 2432`).
+- Data layer (stage 2): `skumatch.data` snapshot downloader with a pinned sha256
+  manifest, whole-file fetch with backoff (the host has no range-resume and
+  rate-limits), and `skumatch.load` with the mandatory sentinel-cluster filter
+  applied to both offer tables. `skumatch.typos` + `scripts/make_typos.py`
+  generate deterministic synthetic offers for property tests and CI smoke runs.
+  CLI stub (`skumatch download` / `match`), `make data` / `make smoke`, and the
+  data note (docs/01).
