@@ -25,3 +25,8 @@ All notable changes to this project are documented here. Format follows
   generate deterministic synthetic offers for property tests and CI smoke runs.
   CLI stub (`skumatch download` / `match`), `make data` / `make smoke`, and the
   data note (docs/01).
+- Human-audit tooling (stage 3): `skumatch.hardset` selects a stratified audit set
+  (hard negatives / hard positives / random-negative control) from WDC's own test
+  pairs; `scripts/label_hardset.py` labels them without showing WDC's label (to
+  avoid anchoring) and autosaves license-clean verdicts (ids + hash, no text).
+  Methodology in docs/hardset-methodology.md.
