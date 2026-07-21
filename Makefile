@@ -1,4 +1,4 @@
-.PHONY: help sync lint fmt typecheck test eval bench profile demo all
+.PHONY: help sync lint fmt typecheck test data smoke eval bench profile demo all
 
 help:  ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-12s\033[0m %s\n", $$1, $$2}'
@@ -17,6 +17,12 @@ typecheck:  ## mypy --strict
 
 test:  ## Run the test suite
 	uv run pytest
+
+data:  ## Download + verify the medium WDC Block snapshot (200k index)
+	uv run python scripts/download_snapshot.py medium
+
+smoke:  ## Generate synthetic smoke offers (no network, no snapshot needed)
+	uv run python scripts/make_typos.py --out data/smoke
 
 eval:  ## Produce bench/results.json (recall@k easy+hard, wall time, peak RSS)
 	@echo "eval: not implemented yet (stage 4)"; exit 1
