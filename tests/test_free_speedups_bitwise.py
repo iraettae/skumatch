@@ -42,9 +42,24 @@ _QUERIES = [
 
 
 def _run(**kwargs: object) -> tuple[np.ndarray, np.ndarray]:
+    """Build and query the toy corpus.
+
+    min_idf defaults to 0 here on purpose. The production default (5.0) is
+    calibrated for a 20k corpus; on twelve documents the highest achievable idf is
+    below it, so it would prune the vocabulary to nothing and every comparison
+    below would pass vacuously on empty results. _assert_not_vacuous guards that.
+    """
+    kwargs.setdefault("min_idf", 0.0)
     index = TfidfTopKIndex(**kwargs)  # type: ignore[arg-type]
     index.build(_CORPUS)
-    return index.query(_QUERIES, k=5)
+    result = index.query(_QUERIES, k=5)
+    _assert_not_vacuous(result[0])
+    return result
+
+
+def _assert_not_vacuous(indices: np.ndarray) -> None:
+    """A test that compares two empty answers proves nothing. Fail loudly instead."""
+    assert (indices >= 0).any(), "index returned no candidates at all - test is vacuous"
 
 
 def test_batching_is_bitwise_free() -> None:
@@ -67,7 +82,7 @@ def test_argpartition_matches_a_full_sort_bitwise() -> None:
 def test_ties_break_on_the_lower_index() -> None:
     """Identical rows score identically; the earlier one must always come first."""
     corpus = ["identical widget alpha", "identical widget alpha", "unrelated thing"]
-    index = TfidfTopKIndex(batch_size=None)
+    index = TfidfTopKIndex(min_idf=0.0, batch_size=None)
     index.build(corpus)
     idx, scores = index.query(["identical widget alpha"], k=2)
     assert scores[0, 0] == pytest.approx(scores[0, 1])
@@ -81,7 +96,7 @@ def test_paid_threshold_is_not_free() -> None:
     anything, the knob is not doing what the Pareto curve claims it does.
     """
     free_idx, _ = _run(batch_size=None)
-    pruned_idx, _ = _run(batch_size=None, min_idf=2.5)
+    pruned_idx, _ = _run(batch_size=None, min_idf=2.6)
     assert not np.array_equal(free_idx, pruned_idx)
 
 
