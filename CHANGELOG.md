@@ -40,3 +40,11 @@ All notable changes to this project are documented here. Format follows
 - ADR-0003: the baseline is bipartite O(|A|*|B|), not a self-join O(n^2).
 - Peak RSS measured in a fresh child process, with ru_maxrss normalized per
   platform (macOS bytes vs Linux kilobytes).
+- Normalizer with three interchangeable implementations (`str.translate` table, one
+  compiled alternation regex, polars `replace_many`) proven equivalent by a
+  hypothesis property test over a non-ASCII alphabet drawn from the corpus. The
+  fold table is measurement-driven; NFKC is deliberately not used.
+- `make normbench` races the three; `docs/03` records two refuted hypotheses
+  (`str.translate` is the slowest of the three, and splitting camelCase lowers
+  recall) and the Python/Rust word-boundary divergence the property test caught.
+
