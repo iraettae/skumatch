@@ -1,4 +1,4 @@
-.PHONY: help sync lint fmt typecheck test data smoke eval scaling normbench pareto bench profile demo all
+.PHONY: help sync lint fmt typecheck test data smoke eval scaling normbench pareto instructions bench profile demo all
 
 help:  ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-12s\033[0m %s\n", $$1, $$2}'
@@ -35,6 +35,15 @@ normbench:  ## Race the three normalizer implementations (bench/normalize.json)
 
 pareto:  ## Sweep the idf threshold; write bench/pareto.json and bench/pareto.png
 	uv run python bench/pareto.py --n-index 20000
+
+instructions:  ## Instruction-count gate under cachegrind (runs in a Linux container)
+	docker build -q -t skumatch-cg - < bench/Dockerfile.cachegrind
+	docker run --rm -v "$$PWD":/w -w /w -e PYTHONPATH=/w/src skumatch-cg bash -c '\
+	  valgrind --tool=cachegrind --cachegrind-out-file=/dev/null \
+	    python bench/instructions.py --path dense 2> /tmp/dense.log; \
+	  valgrind --tool=cachegrind --cachegrind-out-file=/dev/null \
+	    python bench/instructions.py --path sparse 2> /tmp/sparse.log; \
+	  python bench/instruction_gate.py /tmp/dense.log /tmp/sparse.log'
 
 bench:  ## Full timing harness: median/IQR, randomized order, peak RSS in child proc
 	@echo "bench: not implemented yet (see make scaling for the baseline curve)"; exit 1

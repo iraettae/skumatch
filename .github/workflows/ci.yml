@@ -38,8 +38,39 @@ jobs:
       - name: Test
         run: uv run pytest
 
-  # The instruction-count benchmark gate (cachegrind on ubuntu x86_64) plus the
-  # recall@1 assert land with the benchmark harness. perf_event_open is blocked
-  # on GitHub-hosted runners, so the gate is cachegrind-based, not perf-based.
-  # Wall time is never a CI gate: shared runners vary >10% run-to-run and the job
-  # would flap.
+  # Wall time is never gated here: shared runners vary more than 10% run to run,
+  # the job flaps and a flapping job gets switched off. Instruction counts are
+  # deterministic for the same binary and input. perf is not an option either -
+  # perf_event_open is blocked on GitHub-hosted runners - so this uses cachegrind,
+  # which counts by emulation and needs no CPU counters. See docs/adr/0004.
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Sync (locked)
+        run: uv sync --locked
+
+      - name: Install valgrind
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq valgrind
+
+      - name: Count instructions, dense path
+        run: |
+          uv run valgrind --tool=cachegrind --cachegrind-out-file=/dev/null \
+            python bench/instructions.py --path dense 2> dense.log
+
+      - name: Count instructions, sparse path
+        run: |
+          uv run valgrind --tool=cachegrind --cachegrind-out-file=/dev/null \
+            python bench/instructions.py --path sparse 2> sparse.log
+
+      - name: Gate on the ratio
+        run: uv run python bench/instruction_gate.py dense.log sparse.log

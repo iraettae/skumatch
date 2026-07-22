@@ -22,7 +22,12 @@ from rapidfuzz import fuzz, process
 class BruteForceIndex:
     """Dense all-pairs matcher over ``token_set_ratio``. Implements CandidateIndex."""
 
-    def __init__(self) -> None:
+    def __init__(self, workers: int = -1) -> None:
+        # -1 uses every core and is the only honest performance setting. The
+        # instruction-count gate overrides it to 1, where thread scheduling would
+        # otherwise make the count non-deterministic; that run measures
+        # instructions, not speed.
+        self.workers = workers
         self._corpus: list[str] = []
 
     def build(self, corpus: Sequence[str]) -> None:
@@ -39,7 +44,7 @@ class BruteForceIndex:
             queries,
             self._corpus,
             scorer=fuzz.token_set_ratio,
-            workers=-1,
+            workers=self.workers,
             dtype=np.uint8,
         )
         return _topk(scores, k)
