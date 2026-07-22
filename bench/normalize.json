@@ -1,0 +1,42 @@
+{
+  "protocol": {
+    "repeats": 3,
+    "order": "randomized",
+    "cooldown_s": 2.0,
+    "aggregate": "median",
+    "machine": "Apple M4, macOS"
+  },
+  "n_titles": 199508,
+  "results": [
+    {
+      "impl": "translate",
+      "median_s": 0.5446433750003052,
+      "runs_s": [
+        0.5407,
+        0.5446,
+        0.5481
+      ],
+      "titles_per_s": 366309.42219739326
+    },
+    {
+      "impl": "regex",
+      "median_s": 0.3765385830001833,
+      "runs_s": [
+        0.3757,
+        0.3765,
+        0.3817
+      ],
+      "titles_per_s": 529847.4286761283
+    },
+    {
+      "impl": "polars",
+      "median_s": 0.16469308299929253,
+      "runs_s": [
+        0.1388,
+        0.1647,
+        0.1683
+      ],
+      "titles_per_s": 1211392.7091938464
+    }
+  ]
+}
