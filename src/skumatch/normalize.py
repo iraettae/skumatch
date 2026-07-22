@@ -29,8 +29,6 @@ import re
 import unicodedata
 from collections.abc import Sequence
 
-import polars as pl
-
 # Units that appear glued or spaced in the data ("64GB" 16232 titles vs "64 GB"
 # 5335). Canonical form is glued: it is the majority spelling and it keeps the
 # number and its unit inside one char-n-gram window.
@@ -165,7 +163,13 @@ def normalize_polars(titles: Sequence[str], split_camel: bool = SPLIT_CAMEL) -> 
 
     Columnar by nature: this is the point of including it. The shared structural
     steps are expressed as polars operations too, so the whole pass stays in Rust.
+
+    polars is imported here rather than at module scope so the two pure-Python
+    normalizers stay importable on interpreters polars has no wheel for - the
+    free-threaded build being the case that forced this.
     """
+    import polars as pl  # noqa: PLC0415
+
     patterns = list(FOLD)
     replacements = [FOLD[p] for p in patterns]
     series = pl.Series("title", list(titles), dtype=pl.String)
