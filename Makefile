@@ -36,8 +36,11 @@ normbench:  ## Race the three normalizer implementations (bench/normalize.json)
 bench:  ## Full timing harness: median/IQR, randomized order, peak RSS in child proc
 	@echo "bench: not implemented yet (see make scaling for the baseline curve)"; exit 1
 
-profile:  ## Regenerate flamegraphs (py-spy --native runs in a Linux container, see docs/adr)
-	@echo "profile: not implemented yet"; exit 1
+profile:  ## Native flamegraph via a Linux container (py-spy --native has no macOS support)
+	docker build -q -t skumatch-prof - < bench/Dockerfile.profile
+	docker run --rm --cap-add SYS_PTRACE -v "$$PWD":/w -w /w -e PYTHONPATH=/w/src skumatch-prof \
+	  py-spy record --native --rate 25 -o bench/flamegraph_before.svg --format flamegraph \
+	  -- python bench/profile_target.py
 
 demo:  ## Run the CLI on the sample files
 	@echo "demo: not implemented yet"; exit 1

@@ -47,4 +47,15 @@ All notable changes to this project are documented here. Format follows
 - `make normbench` races the three; `docs/03` records two refuted hypotheses
   (`str.translate` is the slowest of the three, and splitting camelCase lowers
   recall) and the Python/Rust word-boundary divergence the property test caught.
+- Char-n-gram tf-idf index with batched sparse multiplication and deterministic
+  top-k, plus a two-stage matcher that re-ranks the index's candidates with
+  `token_set_ratio`. On a 20k index the two-stage pipeline beats the dense
+  baseline on all four quality metrics at 19x the speed (1.85s against 35.54s).
+- `test_free_speedups_bitwise.py` asserts the free speedups really are free:
+  every batch size reproduces the single-block result exactly, and `argpartition`
+  reproduces a full sort exactly.
+- Profiling notes (docs/04): native flamegraph from a Linux container, and the
+  finding that a profiler running behind its sampling rate misattributed 92% of
+  runtime to a function that direct timing puts at 1.4%.
+- `make profile` builds the container and records the native flamegraph.
 
