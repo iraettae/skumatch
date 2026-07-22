@@ -9,9 +9,9 @@ Two files, deliberately split:
 - the *candidate* file carries the offer titles (so a human can judge) and is
   gitignored, because those titles are scraped third-party text we may not
   redistribute (ADR-0002);
-- the *hardset* file carries only integer ids, the WDC label, the human verdict,
-  and a hash of the titles for join verification - no text - so it is ours to
-  publish and users join it against their own download.
+- the *hardset* file carries only integer ids, the WDC label, the verdict, who
+  produced it, and a hash of the titles for join verification - no text - so it is
+  ours to publish and users join it against their own download.
 """
 
 from __future__ import annotations
@@ -43,7 +43,13 @@ class AuditCandidate:
 
 @dataclass(frozen=True)
 class Verdict:
-    """A human verdict, license-clean: ids, WDC label, verdict, title hash. No text."""
+    """One verdict, license-clean: ids, WDC label, verdict, title hash. No text.
+
+    ``annotator`` is not decoration. A verdict produced by a model measures
+    model-versus-WDC disagreement, which is a different quantity from
+    human-versus-WDC disagreement and a much weaker claim. Recording which one this
+    is keeps the two from being confused later, by anyone including the author.
+    """
 
     pair_id: str
     ltable_id: int
@@ -51,6 +57,7 @@ class Verdict:
     wdc_label: int
     verdict: str  # "same" | "different" | "unsure"
     title_hash: str
+    annotator: str = "human"
 
 
 def title_hash(left: str, right: str) -> str:
