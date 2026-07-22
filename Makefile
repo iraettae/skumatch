@@ -1,4 +1,4 @@
-.PHONY: help sync lint fmt typecheck test data smoke eval scaling normbench bench profile demo all
+.PHONY: help sync lint fmt typecheck test data smoke eval scaling normbench pareto bench profile demo all
 
 help:  ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-12s\033[0m %s\n", $$1, $$2}'
@@ -32,6 +32,9 @@ scaling:  ## Measure baseline scaling and extrapolate to 200k/2M (bench/scaling.
 
 normbench:  ## Race the three normalizer implementations (bench/normalize.json)
 	uv run python bench/normalize_bench.py
+
+pareto:  ## Sweep the idf threshold; write bench/pareto.json and bench/pareto.png
+	uv run python bench/pareto.py --n-index 20000
 
 bench:  ## Full timing harness: median/IQR, randomized order, peak RSS in child proc
 	@echo "bench: not implemented yet (see make scaling for the baseline curve)"; exit 1
