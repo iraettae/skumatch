@@ -1,4 +1,4 @@
-.PHONY: help sync lint fmt typecheck test data smoke eval bench profile demo all
+.PHONY: help sync lint fmt typecheck test data smoke eval scaling bench profile demo all
 
 help:  ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-12s\033[0m %s\n", $$1, $$2}'
@@ -24,14 +24,17 @@ data:  ## Download + verify the medium WDC Block snapshot (200k index)
 smoke:  ## Generate synthetic smoke offers (no network, no snapshot needed)
 	uv run python scripts/make_typos.py --out data/smoke
 
-eval:  ## Produce bench/results.json (recall@k easy+hard, wall time, peak RSS)
-	@echo "eval: not implemented yet (stage 4)"; exit 1
+eval:  ## Produce bench/results.json (recall@1/@10 + precision@1, two rows)
+	uv run python scripts/run_eval.py --tier medium --n-index 40000
 
-bench:  ## Run the timing harness (median/IQR, randomized order, peak RSS in child proc)
-	@echo "bench: not implemented yet (stage 10)"; exit 1
+scaling:  ## Measure baseline scaling and extrapolate to 200k/2M (bench/scaling.json)
+	uv run python bench/baseline_scaling.py
+
+bench:  ## Full timing harness: median/IQR, randomized order, peak RSS in child proc
+	@echo "bench: not implemented yet (see make scaling for the baseline curve)"; exit 1
 
 profile:  ## Regenerate flamegraphs (py-spy --native runs in a Linux container, see docs/adr)
-	@echo "profile: not implemented yet (stage 6)"; exit 1
+	@echo "profile: not implemented yet"; exit 1
 
 demo:  ## Run the CLI on the sample files
 	@echo "demo: not implemented yet"; exit 1

@@ -1,0 +1,69 @@
+{
+  "protocol": {
+    "repeats": 3,
+    "order": "randomized",
+    "cooldown_s": 3.0,
+    "aggregate": "median",
+    "machine": "Apple M4, macOS"
+  },
+  "measured": [
+    {
+      "n_index": 5000,
+      "elapsed_s_median": 10.4648,
+      "elapsed_s_runs": [
+        10.3773,
+        10.4648,
+        24.8667
+      ],
+      "peak_rss_bytes_median": 492568576
+    },
+    {
+      "n_index": 10000,
+      "elapsed_s_median": 21.8281,
+      "elapsed_s_runs": [
+        21.2563,
+        21.8281,
+        23.2846
+      ],
+      "peak_rss_bytes_median": 690716672
+    },
+    {
+      "n_index": 20000,
+      "elapsed_s_median": 43.5141,
+      "elapsed_s_runs": [
+        37.6208,
+        43.5141,
+        45.6446
+      ],
+      "peak_rss_bytes_median": 1088651264
+    },
+    {
+      "n_index": 40000,
+      "elapsed_s_median": 93.4912,
+      "elapsed_s_runs": [
+        86.7519,
+        93.4912,
+        127.9695
+      ],
+      "peak_rss_bytes_median": 1312325632
+    }
+  ],
+  "fit": {
+    "model": "t = a * n_index",
+    "a_s_per_offer": 0.0022967223529411765,
+    "r2": 0.9973300535607363,
+    "loglog_exponent": 1.0473153907275161
+  },
+  "extrapolated": [
+    {
+      "n_index": 200000,
+      "elapsed_s_predicted": 459.3444705882353,
+      "note": "EXTRAPOLATION, not measured"
+    },
+    {
+      "n_index": 2000000,
+      "elapsed_s_predicted": 4593.4447058823525,
+      "note": "EXTRAPOLATION, not measured"
+    }
+  ]
+}

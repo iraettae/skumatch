@@ -1,0 +1,24 @@
+{
+  "index": "bruteforce_cdist_workers-1",
+  "tier": "medium",
+  "n_index": 40000,
+  "n_queries": 4379,
+  "k": 10,
+  "elapsed_s": 67.016,
+  "rows": [
+    {
+      "name": "all",
+      "n_queries": 3934,
+      "recall_at_1": 0.3113879003558719,
+      "recall_at_10": 0.7414844941535333,
+      "precision_at_1": 0.27974423384334324
+    },
+    {
+      "name": "hard",
+      "n_queries": 1039,
+      "recall_at_1": 0.02021174205967276,
+      "recall_at_10": 0.37921077959576516,
+      "precision_at_1": 0.004795615437314455
+    }
+  ]
+}
