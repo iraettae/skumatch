@@ -12,9 +12,17 @@ FREE - the answer is bitwise identical.
     ``(score desc, index asc)`` tie-break so the result is deterministic.
 
 PAID - the answer gets worse, and by how much is measured.
-  * ``min_idf``: drop n-grams that are too common to discriminate. Cheap and
-    dangerous - the rare n-gram is often the only thing separating two products.
+  * ``min_idf``: drop n-grams that are too common to discriminate.
   * ``k``: truncation itself. A true match ranked k+1 is simply lost.
+
+The idf threshold turned out to have two regimes rather than one price, which is
+why the default is a measured number and not a guess. Sweeping it on a 20k index:
+up to about 5.0 it makes the index faster AND more accurate (0.53s and 0.5966
+recall on the hard slice, against 1.47s and 0.5709 unpruned) because the commonest
+trigrams are noise that drags irrelevant offers into the top-10. Past 5.0 it falls
+off a cliff - 0.4718 at 7.0, 0.0040 at 10.0 - because by then it is deleting the
+rare n-grams that carry the model number. Free region, then paid region, with a
+measurable boundary. See docs/06.
 
 Both free speedups have a reference path in this module (``batch_size=None`` and
 ``exact_sort=True``) precisely so a test can assert bitwise equality against them
@@ -127,9 +135,12 @@ def _topk_from_sparse_row(
 class TfidfTopKIndex:
     """Char-n-gram tf-idf candidate index. Implements CandidateIndex."""
 
+    #: Measured optimum on the 20k index: peak recall and 2.8x faster than unpruned.
+    DEFAULT_MIN_IDF = 5.0
+
     def __init__(
         self,
-        min_idf: float = 0.0,
+        min_idf: float = DEFAULT_MIN_IDF,
         batch_size: int | None = 512,
         exact_sort: bool = False,
     ) -> None:

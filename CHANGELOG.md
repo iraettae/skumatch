@@ -58,4 +58,12 @@ All notable changes to this project are documented here. Format follows
   finding that a profiler running behind its sampling rate misattributed 92% of
   runtime to a function that direct timing puts at 1.4%.
 - `make profile` builds the container and records the native flamegraph.
+- Pareto sweep of the idf threshold (`make pareto`), benchmarked against ING's
+  sparse_dot_topn at matching settings. The threshold turns out to have a free
+  region and a paid one: up to 5.0 it is both faster and more accurate, past it
+  recall collapses. Default set to the measured optimum.
+- Proof tests: peak RSS stays bounded by the batch rather than the query count
+  (measured in a child process; removing batching costs 3x memory), and a quality
+  gate on synthetic data that is shown to fail when the threshold is pushed into
+  the destructive region.
 
