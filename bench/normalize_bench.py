@@ -44,7 +44,11 @@ def _run(name: str, titles: list[str]) -> float:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--repeats", type=int, default=5)
+    # Discarded warm-up runs. Their absence was caught in the free-threading
+    # experiment, where it did not merely blur the numbers - it reversed the
+    # conclusion. Applied here for the same reason.
+    parser.add_argument("--warmup", type=int, default=2)
     parser.add_argument("--cooldown", type=float, default=2.0)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--tier", default="medium", choices=sorted(data.TIERS))
@@ -56,6 +60,10 @@ def main() -> None:
     names = ["translate", "regex", "polars"]
     jobs = [(n, r) for n in names for r in range(args.repeats)]
     random.Random(args.seed).shuffle(jobs)
+
+    for name in names:
+        for _ in range(args.warmup):
+            _run(name, titles)
 
     runs: dict[str, list[float]] = {n: [] for n in names}
     for i, (name, _) in enumerate(jobs):
@@ -69,6 +77,7 @@ def main() -> None:
             "order": "randomized",
             "cooldown_s": args.cooldown,
             "aggregate": "median",
+            "warmup_discarded": args.warmup,
             "machine": "Apple M4, macOS",
         },
         "n_titles": len(titles),
