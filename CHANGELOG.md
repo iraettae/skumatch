@@ -3,7 +3,7 @@
 All notable changes to this project are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/); the project uses Conventional Commits.
 
-## [Unreleased]
+## [0.1.0] - 2026-07-22
 
 ### Added
 - Project scaffolding: uv-managed layout, single `pyproject.toml` config, ruff (lint +
@@ -66,4 +66,12 @@ All notable changes to this project are documented here. Format follows
   (measured in a child process; removing batching costs 3x memory), and a quality
   gate on synthetic data that is shown to fail when the threshold is pushed into
   the destructive region.
+- Free-threading experiment across 3.12, 3.14 and 3.14t, separating the interpreter
+  version effect (1.79x) from removing the GIL (1.04x single-thread, 2.31x on four
+  threads). Warm-up runs added after their absence reversed the conclusion.
+- CI benchmark job gating on cachegrind instruction counts as a ratio between two
+  paths measured in the same run (ADR-0004).
+- README with the results table, the free-versus-paid split, prior art including
+  where this implementation loses, and Limitations.
+- docs/08: the refuted assumptions and the two occasions the measurement misled.
 
