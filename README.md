@@ -60,14 +60,29 @@ state plainly where we lose.
 
 ## Limitations
 
-To be filled honestly (dataset bias, extrapolated baseline, no Rust in v1, bounds of the
-hard-set).
+- Both sides of the match are scraped web offers, not a clean catalogue against a dirty
+  price list. There is no canonical right-hand side.
+- The 200k index mixes product categories; WDC Block carries no category column.
+- The baseline is not computed at 200k/2M. Those rows are extrapolated fits and are
+  labelled as such wherever they appear.
+- Ground truth is WDC's `cluster_id`, which its authors measure as ~4% noisy, so a recall
+  of 1.0 is unreachable by construction.
+- No Rust in v1: three Python normalizers are measured against each other first.
 
 ## Data
 
-The corpus is **not** in git. It ships as a GitHub Release asset with sha256 hashes
-recorded here. See the data notes for provenance and license.
+The corpus is **not** in git and is **not** redistributed here: WDC grants no
+redistribution licence over the scraped offers. Instead this repo ships a downloader and a
+pinned sha256 manifest, so anyone can reproduce the exact snapshot:
+
+```sh
+make data     # fetches + verifies the WDC Block medium tier (200k index)
+```
+
+Provenance, licence reasoning and the mandatory sentinel-cluster filter are in
+[docs/adr/0002](docs/adr/0002-data-acquisition-and-license.md) and [docs/01](docs/01-data.md).
 
 ## License
 
-MIT (see [LICENSE](LICENSE)).
+MIT (see [LICENSE](LICENSE)). The dataset is not covered by this licence; see the data
+notes above.
