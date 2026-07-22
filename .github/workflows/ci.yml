@@ -39,6 +39,7 @@ jobs:
         run: uv run pytest
 
   # The instruction-count benchmark gate (cachegrind on ubuntu x86_64) plus the
-  # recall@1 assert land in stage 10. perf_event_open is blocked on GitHub-hosted
-  # runners, so the gate is cachegrind-based, not perf-based. Wall time is never a
-  # CI gate: shared runners vary >10% run-to-run and the job would flap.
+  # recall@1 assert land with the benchmark harness. perf_event_open is blocked
+  # on GitHub-hosted runners, so the gate is cachegrind-based, not perf-based.
+  # Wall time is never a CI gate: shared runners vary >10% run-to-run and the job
+  # would flap.

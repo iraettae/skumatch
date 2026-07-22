@@ -1,9 +1,9 @@
 """Select and persist a small human-audit set over WDC Block's own labels.
 
-The checkpoint call (see docs/00) shrank hand-labeling from a 300-pair oracle to a
-~50-100 pair audit: WDC Block's built-in 80cc split already carries the moving
-metric, so what a human adds here is (a) a measurement of WDC's own ~4% label
-noise and (b) a license-clean, publishable artifact.
+The audit set is deliberately small (~50-100 pairs). WDC Block's built-in 80cc
+split already carries the moving metric, so what a human adds here is (a) a
+measurement of WDC's own ~4% label noise and (b) a license-clean, publishable
+artifact.
 
 Two files, deliberately split:
 - the *candidate* file carries the offer titles (so a human can judge) and is
