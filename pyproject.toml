@@ -70,6 +70,11 @@ ignore = []
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["PLR2004"]  # magic values are fine in test assertions
+# RUF001-003 flag "ambiguous" unicode (curly quotes, primes, dashes, nbsp). Holding
+# exactly those characters is the job of the fold table and of the test alphabet
+# that exercises it, so the warning is inverted here.
+"src/skumatch/normalize.py" = ["RUF001", "RUF002", "RUF003"]
+"tests/test_normalize_equivalence.py" = ["RUF001", "RUF002", "RUF003"]
 
 [tool.ruff.lint.flake8-bugbear]
 # typer's Option/Argument-in-default is the intended API, not a B008 mistake.
